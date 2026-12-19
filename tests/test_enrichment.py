@@ -38,7 +38,7 @@ _CVES = {
 
 def _handler(request: httpx.Request) -> httpx.Response:
     url = str(request.url)
-    if "api.macvendors.com" in url:
+    if request.url.host == "api.macvendors.com":
         mac = url.rsplit("/", 1)[-1]
         vendor = _VENDOR_BY_MAC.get(mac)
         return httpx.Response(200, text=vendor) if vendor else httpx.Response(404)
